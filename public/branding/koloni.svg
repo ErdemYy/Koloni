@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="1024" height="1024">
+  <defs>
+    <linearGradient id="shell" x2="0.7" y2="1"><stop stop-color="#353c29"/><stop offset="1" stop-color="#20231a"/></linearGradient>
+    <linearGradient id="soil" x2="0" y2="1"><stop stop-color="#8a593b"/><stop offset="1" stop-color="#472b22"/></linearGradient>
+    <clipPath id="tile"><rect x="12" y="12" width="232" height="232" rx="54"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <path fill="url(#shell)" d="M12 12h232v232H12z"/>
+    <path fill="url(#soil)" d="M12 94c42-14 71-19 113-5s75 12 119-2v157H12z"/>
+    <path fill="#60402e" d="M12 178c64-22 139 21 232-6v72H12z"/>
+    <path fill="none" stroke="#a6ad6d" stroke-width="8" d="M9 95c42-14 74-20 116-6s75 12 124-3"/>
+    <path fill="none" stroke="#a6ad6d" stroke-linecap="round" stroke-width="7" d="M115 84c0-18-10-24-18-28m19 24c4-19 13-23 24-28"/>
+    <path fill="none" stroke="#241b15" stroke-linecap="round" stroke-width="23" d="M120 94c-9 28 7 36 23 47s19 31 10 52m-17-58c-12 16-26 22-53 21m67-10c12-9 24-10 40-10"/>
+    <path fill="none" stroke="#e5bb7b" stroke-linecap="round" stroke-width="12" d="M120 94c-9 28 7 36 23 47s19 31 10 52m-17-58c-12 16-26 22-53 21m67-10c12-9 24-10 40-10"/>
+    <ellipse cx="78" cy="156" rx="19" ry="13" fill="#e5bb7b"/>
+    <ellipse cx="191" cy="136" rx="17" ry="11" fill="#e5bb7b"/>
+    <ellipse cx="153" cy="194" rx="21" ry="13" fill="#e5bb7b"/>
+  </g>
+  <rect x="13" y="13" width="230" height="230" rx="53" fill="none" stroke="#c2a77d" stroke-opacity=".35" stroke-width="2"/>
+</svg>

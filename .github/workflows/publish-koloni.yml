@@ -1,0 +1,50 @@
+name: Publish Koloni
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  TARGET_DATE: '2026-12-17'
+  SOURCE_BRANCH: 'scheduled/koloni-release'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check publication date
+        id: date
+        shell: bash
+        run: |
+          current_date="$(TZ=Europe/Istanbul date +%F)"
+          echo "current_date=$current_date" >> "$GITHUB_OUTPUT"
+          if [[ "$current_date" < "$TARGET_DATE" ]]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish scheduled branch to main
+        if: steps.date.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Merge and publish
+        if: steps.date.outputs.ready == 'true'
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin "$SOURCE_BRANCH"
+          git merge --no-ff "origin/$SOURCE_BRANCH" -m "Publish Koloni release"
+          git push origin main
+
+      - name: Report waiting state
+        if: steps.date.outputs.ready != 'true'
+        run: echo "Koloni publication is scheduled for $TARGET_DATE (Europe/Istanbul)."
